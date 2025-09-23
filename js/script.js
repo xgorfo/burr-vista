@@ -1,14 +1,14 @@
 // Данные для дипломов
 const diplomasData = {
     appraiser: [
-        { src: 'images/diplomas/appraiser1.jpg', alt: 'Диплом оценщика 1' },
-        { src: 'images/diplomas/appraiser2.jpg', alt: 'Диплом оценщика 2' },
-        { src: 'images/diplomas/appraiser3.jpg', alt: 'Диплом оценщика 3' }
+        { src: 'images/diploma1.png', alt: 'Диплом оценщика 1' },
+        { src: 'images/diploma2.png', alt: 'Диплом оценщика 2' },
+        { src: 'images/diploma3.png', alt: 'Диплом оценщика 3' }
     ],
     lawyer: [
-        { src: 'images/diplomas/lawyer1.jpg', alt: 'Диплом юриста 1' },
-        { src: 'images/diplomas/lawyer2.jpg', alt: 'Диплом юриста 2' },
-        { src: 'images/diplomas/lawyer3.jpg', alt: 'Диплом юриста 3' }
+        { src: 'images/diploma4.png', alt: 'Диплом юриста 1' },
+        { src: 'images/diploma5.jpg', alt: 'Диплом юриста 2' },
+        { src: 'images/diploma6.png', alt: 'Диплом юриста 3' }
     ]
 };
 

@@ -190,7 +190,7 @@ nav ul li a.active:after {
     margin-right: 8px;
 }
 
-/* Главная секция - переработанная */
+/* Главная секция */
 .hero {
     background: var(--light-gray);
     padding: 150px 0 80px;
@@ -245,7 +245,6 @@ nav ul li a.active:after {
     margin: 0 auto;
     transition: transform 0.3s ease;
     align-items: stretch;
-    min-height: 350px; /* Добавил минимальную высоту для гармонии */
 }
 
 .specialist-card:hover {
@@ -253,39 +252,39 @@ nav ul li a.active:after {
 }
 
 .specialist-img {
-    flex: 0 0 35%;
+    flex: 0 0 40%;
     position: relative;
     overflow: hidden;
-    border-radius: 15px 0 0 15px; /* Исправил опечатку */
+    border-radius: 15px 0 0 15px;
 }
 
 .specialist-img img {
     width: 100%;
-    height: 100%; /* Изменил на 100% для заполнения всей высоты */
+    height: 100%;
     object-fit: cover;
+    object-position: center 30%;
     display: block;
 }
 
 .specialist-info {
     flex: 1;
-    padding: 30px; /* Увеличил отступы */
+    padding: 30px;
     display: flex;
     flex-direction: column;
-    justify-content: center; /* Выравнивание по центру по вертикали */
+    justify-content: center;
 }
 
 .specialist-info h3 {
     color: var(--dark-gray);
     margin-bottom: 10px;
-    font-size: 24px; /* Увеличил размер шрифта */
-    text-align: left;
+    font-size: 24px;
 }
 
 .specialist-role {
     color: var(--primary-orange);
     font-weight: 600;
     margin-bottom: 20px;
-    font-size: 18px; /* Увеличил размер шрифта */
+    font-size: 18px;
 }
 
 .specialist-badges {
@@ -303,7 +302,6 @@ nav ul li a.active:after {
     margin-bottom: 10px;
 }
 
-/* Стили для кнопки Дипломы */
 .diplomas-btn {
     display: inline-block;
     background: var(--dark-gray);
@@ -318,7 +316,7 @@ nav ul li a.active:after {
     margin-bottom: 20px;
     cursor: pointer;
     font-size: 15px;
-    width: fit-content; /* Чтобы кнопка не растягивалась */
+    width: fit-content;
 }
 
 .diplomas-btn:hover {
@@ -353,6 +351,11 @@ nav ul li a.active:after {
     position: absolute;
     left: 0;
     font-size: 18px;
+}
+
+/* Секция юриста */
+.lawyer-section {
+    background: var(--white);
 }
 
 /* Направления */
@@ -439,40 +442,32 @@ nav ul li a.active:after {
 /* Стоимость */
 .pricing {
     background: var(--white);
-    position: relative;
 }
 
 .pricing-container {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 30px;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
 }
 
 .pricing-category {
-    background: var(--light-gray);
+    background: var(--light-orange);
     border-radius: 15px;
     padding: 30px;
-    width: 100%;
-    max-width: 550px;
-    box-shadow: 0 5px 20px rgba(44, 62, 80, 0.1);
-    transition: transform 0.3s ease;
-}
-
-.pricing-category:hover {
-    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
 }
 
 .category-header {
     display: flex;
     align-items: center;
-    margin-bottom: 25px;
-    padding-bottom: 15px;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
     border-bottom: 2px solid var(--primary-orange);
 }
 
 .category-header i {
-    font-size: 30px;
+    font-size: 32px;
     color: var(--primary-orange);
     margin-right: 15px;
 }
@@ -490,54 +485,52 @@ nav ul li a.active:after {
 
 .pricing-item {
     background: var(--white);
-    border-radius: 10px;
     padding: 20px;
-    box-shadow: 0 3px 10px rgba(44, 62, 80, 0.05);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+
+.pricing-item:hover {
+    transform: translateX(5px);
 }
 
 .service-name {
-    font-weight: 600;
+    font-weight: bold;
     color: var(--dark-gray);
-    flex: 1;
-    min-width: 200px;
+    margin-bottom: 10px;
+    font-size: 16px;
 }
 
 .service-details {
-    flex: 1;
-    min-width: 250px;
-    font-size: 14px;
-    color: var(--medium-gray);
+    margin-bottom: 10px;
 }
 
 .service-details p {
+    font-size: 14px;
+    color: var(--medium-gray);
     margin-bottom: 5px;
+    line-height: 1.4;
 }
 
 .service-price {
+    font-size: 18px;
     font-weight: bold;
     color: var(--primary-orange);
-    font-size: 18px;
-    white-space: nowrap;
+    text-align: right;
 }
 
 .pricing-note {
     text-align: center;
-    margin-top: 40px;
     padding: 20px;
-    background: var(--light-orange);
+    background: var(--light-gray);
     border-radius: 10px;
-    max-width: 600px;
-    margin-left: auto;
-    margin-right: auto;
+    margin-top: 30px;
 }
 
 .pricing-note p {
     margin-bottom: 20px;
+    color: var(--medium-gray);
     font-style: italic;
 }
 
@@ -948,32 +941,31 @@ footer {
     
     .specialist-img {
         flex: none;
-        height: 250px;
+        height: 300px;
         width: 100%;
+        border-radius: 15px 15px 0 0;
+    }
+    
+    .specialist-img img {
+        object-position: center 25%;
     }
     
     .specialist-info {
         padding: 20px;
+        text-align: center;
     }
     
     .specialist-info h3 {
         font-size: 20px;
-        text-align: center;
     }
     
     .specialist-role {
-        font-size: 15px;
-        text-align: center;
-    }
-    
-    .specialist-badges {
-        text-align: center;
+        font-size: 16px;
     }
     
     .diplomas-btn {
         width: 100%;
-        text-align: center;
-        margin-top: 15px;
+        margin: 15px auto;
     }
     
     .hero {
@@ -1027,7 +1019,11 @@ footer {
     }
     
     .specialist-img {
-        height: 200px;
+        height: 250px;
+    }
+    
+    .specialist-img img {
+        object-position: center 20%;
     }
     
     .specialist-info h3 {
@@ -1035,15 +1031,7 @@ footer {
     }
     
     .specialist-role {
-        font-size: 14px;
-    }
-    
-    .education h4 {
         font-size: 15px;
-    }
-    
-    .education ul li {
-        font-size: 12px;
     }
     
     .badge {
