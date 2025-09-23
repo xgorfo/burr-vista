@@ -1,3 +1,5 @@
+[file name]: index.html
+[file content begin]
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -5,6 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Бюро Виста - Оценка и юридические услуги</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -22,7 +25,7 @@
     <header>
         <div class="container header-container">
             <div class="logo">
-                <img src="images/VistaLogotip.jpg" alt="Бюро Виста" class="logo-img">
+                <img src="images/logoVista.png" alt="Бюро Виста" class="logo-img">
             </div>
             <nav>
                 <ul>
@@ -45,18 +48,15 @@
 
     <!-- Главная секция -->
     <section class="hero" id="main">
-        <div class="hero-background">
-        </div>
-
         <div class="container">
-            <div class="hero-content">
-                <div class="hero-text">
-                    <h1>Бюро <span class="accent">"Виста"</span></h1>
-                    <p class="hero-description">Профессиональная оценка имущества и экспертиза транспортных средств. Юридическая помощь при ДТП и спорах со страховыми компаниями.</p>
-                </div>
-                
-                <div class="hero-experts">
-                    <img src="images/NatalyaStasikantiCSS.png" alt="Эксперты Бюро Виста" class="hero-experts-image" width="700px">
+            <div class="section-header">
+                <h1>Бюро <span class="accent">"ВиСта"</span></h1>
+                <div class="section-subtitle">Профессиональная оценка имущества и экспертиза транспортных средств. Юридическая помощь при ДТП и спорах со страховыми компаниями.</div>
+            </div>
+            
+            <div class="hero-card">
+                <div class="hero-image-full">
+                    <img src="images/Experts.png" alt="Бюро ВиСта - команда экспертов">
                 </div>
             </div>
         </div>
@@ -70,7 +70,9 @@
                 <div class="section-subtitle">Экспертная оценка и техническая экспертиза транспортных средств</div>
             </div>
             <div class="specialist-card">
-                <img src="images/Stas.jpg" alt="Виноградов Станислав Станиславович">
+                <div class="specialist-img">
+                    <img src="images/stasick.jpg" alt="Виноградов Станислав Станиславович">
+                </div>
                 <div class="specialist-info">
                     <h3>Виноградов Станислав Станиславович</h3>
                     <div class="specialist-role">Оценщик · Эксперт-автотехник</div>
@@ -78,6 +80,12 @@
                         <span class="badge"><i class="fas fa-award"></i> Член НП "Саморегулируемая межрегиональная ассоциация оценщиков"</span>
                         <span class="badge"><i class="fas fa-award"></i> Член НП "Палата судебных экспертов"</span>
                     </div>
+                    
+                    <!-- Кнопка Дипломы -->
+                    <button class="diplomas-btn" onclick="openDiplomasModal('appraiser')">
+                        <i class="fas fa-graduation-cap"></i> Дипломы
+                    </button>
+                    
                     <div class="education">
                         <h4><i class="fas fa-graduation-cap"></i> Образование:</h4>
                         <ul>
@@ -99,10 +107,18 @@
                 <div class="section-subtitle">Квалифицированная юридическая поддержка и защита ваших интересов</div>
             </div>
             <div class="specialist-card">
-                <img src="images/Natalya.jpg" alt="Виноградова Наталья Владимировна">
+                <div class="specialist-img">
+                    <img src="images/Natasick.jpg" alt="Виноградова Наталья Владимировна">
+                </div>
                 <div class="specialist-info">
                     <h3>Виноградова Наталья Владимировна</h3>
                     <div class="specialist-role">Юрист</div>
+                    
+                    <!-- Кнопка Дипломы -->
+                    <button class="diplomas-btn" onclick="openDiplomasModal('lawyer')">
+                        <i class="fas fa-graduation-cap"></i> Дипломы
+                    </button>
+                    
                     <div class="education">
                         <h4><i class="fas fa-graduation-cap"></i> Образование:</h4>
                         <ul>
@@ -226,7 +242,7 @@
                             <div class="service-name">Арбитражные споры</div>
                             <div class="service-details">
                                 <p>Первичная устная консультация — бесплатно</p>
-                                <p>Выезд в суд для ознакомления с материалов дела</p>
+                                <p>Выезд в суд для ознакомления с материалами дела</p>
                                 <p>Подготовка процессуальных документов по делу</p>
                                 <p>Участие в судебных заседаниях</p>
                                 <p>Направление адвокатских запросов (при необходимости)</p>
@@ -322,48 +338,82 @@
                 <div class="section-subtitle">Свяжитесь с нами удобным для вас способом</div>
             </div>
             <div class="contacts-container">
-                <div class="unified-contacts">
-                    <div class="contact-group">
-                        <h4>Общие контакты</h4>
-                        <div class="contact-details">
-                            <a href="mailto:vista46@bk.ru" class="contact-detail">
-                                <i class="fas fa-envelope"></i>
-                                <span>vista46@bk.ru</span>
-                            </a>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
                         </div>
-                    </div>
-                    
-                    <div class="contact-group">
-                        <h4>Оценщик Автоэксперт</h4>
-                        <div class="contact-details">
-                            <a href="tel:+79081221048" class="contact-detail">
-                                <i class="fas fa-phone"></i>
-                                <span>+7 (908) 122-10-48</span>
-                            </a>
-                            <a href="https://wa.me/79081221048" target="_blank" class="contact-detail">
-                                <i class="fab fa-whatsapp"></i>
-                                <span>WhatsApp</span>
-                            </a>
-                        </div>
+                        <h4>Телефоны</h4>
+                        <a href="tel:+79081221048" class="contact-detail">
+                            <i class="fas fa-user-tie"></i>
+                            <span>+7 (908) 122-10-48 - Оценщик</span>
+                        </a>
+                        <a href="tel:+79103152202" class="contact-detail">
+                            <i class="fas fa-user-graduate"></i>
+                            <span>+7 (910) 315-22-02 - Юрист</span>
+                        </a>
                     </div>
 
-                    <div class="contact-group">
-                        <h4>Юрист</h4>
-                        <div class="contact-details">
-                            <a href="tel:+79103152202" class="contact-detail">
-                                <i class="fas fa-phone"></i>
-                                <span>+7 (910) 315-22-02</span>
-                            </a>
-                            <a href="https://wa.me/79103152202" target="_blank" class="contact-detail">
-                                <i class="fab fa-whatsapp"></i>
-                                <span>WhatsApp</span>
-                            </a>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fab fa-whatsapp"></i>
                         </div>
+                        <h4>WhatsApp</h4>
+                        <a href="https://wa.me/79081221048" target="_blank" class="contact-detail">
+                            <i class="fas fa-user-tie"></i>
+                            <span>Написать оценщику</span>
+                        </a>
+                        <a href="https://wa.me/79103152202" target="_blank" class="contact-detail">
+                            <i class="fas fa-user-graduate"></i>
+                            <span>Написать юристу</span>
+                        </a>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h4>Электронная почта</h4>
+                        <a href="mailto:vista46@bk.ru" class="contact-detail">
+                            <i class="fas fa-envelope"></i>
+                            <span>vista46@bk.ru</span>
+                        </a>
                     </div>
                 </div>
             </div>
         </div>
     </section>
+
+    <!-- Модальное окно для дипломов -->
+    <div id="diplomas-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeDiplomasModal()">&times;</span>
+            <div class="modal-header">
+                <h3 id="modal-title">Дипломы и сертификаты</h3>
+            </div>
+            <div class="modal-body">
+                <div class="diploma-slider">
+                    <button class="slider-arrow prev" onclick="changeSlide(-1)">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    
+                    <div class="slider-container">
+                        <div class="slider-track" id="slider-track">
+                            <!-- Слайды будут добавляться динамически -->
+                        </div>
+                    </div>
+                    
+                    <button class="slider-arrow next" onclick="changeSlide(1)">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                
+                <div class="slider-counter">
+                    <span id="current-slide">1</span> / <span id="total-slides">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Футер -->
     <footer>
@@ -385,6 +435,8 @@
         </div>
     </footer>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
     <script src="js/script.js"></script>
 </body>
 </html>
+[file content end]

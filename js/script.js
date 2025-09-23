@@ -1,319 +1,248 @@
-// Основные функции сайта Бюро Виста
+// Данные для дипломов
+const diplomasData = {
+    appraiser: [
+        { src: 'images/diplomas/appraiser1.jpg', alt: 'Диплом оценщика 1' },
+        { src: 'images/diplomas/appraiser2.jpg', alt: 'Диплом оценщика 2' },
+        { src: 'images/diplomas/appraiser3.jpg', alt: 'Диплом оценщика 3' }
+    ],
+    lawyer: [
+        { src: 'images/diplomas/lawyer1.jpg', alt: 'Диплом юриста 1' },
+        { src: 'images/diplomas/lawyer2.jpg', alt: 'Диплом юриста 2' },
+        { src: 'images/diplomas/lawyer3.jpg', alt: 'Диплом юриста 3' }
+    ]
+};
 
-// Плавная прокрутка для навигации
-document.querySelectorAll('nav a, .btn[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
+// Глобальные переменные для слайдера
+let currentSlideIndex = 0;
+let currentDiplomas = [];
+
+// Автоматическая подгонка высоты карточек специалистов
+function adjustSpecialistCardsHeight() {
+    const specialistCards = document.querySelectorAll('.specialist-card');
+    
+    specialistCards.forEach(card => {
+        const img = card.querySelector('.specialist-img');
+        const info = card.querySelector('.specialist-info');
+        
+        // Сбрасываем высоту перед расчетом
+        card.style.minHeight = 'auto';
+        img.style.height = 'auto';
+        info.style.height = 'auto';
+        
+        // Устанавливаем высоту изображения равной высоте информации
+        const infoHeight = info.offsetHeight;
+        img.style.height = infoHeight + 'px';
+        
+        // Устанавливаем минимальную высоту для карточки
+        card.style.minHeight = infoHeight + 'px';
+    });
+}
+
+// Открытие модального окна с дипломами
+function openDiplomasModal(specialist) {
+    currentDiplomas = diplomasData[specialist] || [];
+    currentSlideIndex = 0;
+    
+    if (currentDiplomas.length === 0) {
+        alert('Дипломы временно недоступны');
+        return;
+    }
+    
+    const modal = document.getElementById('diplomas-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const sliderTrack = document.getElementById('slider-track');
+    
+    // Устанавливаем заголовок
+    modalTitle.textContent = specialist === 'appraiser' 
+        ? 'Дипломы и сертификаты оценщика' 
+        : 'Дипломы и сертификаты юриста';
+    
+    // Очищаем слайдер
+    sliderTrack.innerHTML = '';
+    
+    // Добавляем слайды
+    currentDiplomas.forEach((diploma, index) => {
+        const slide = document.createElement('div');
+        slide.className = 'diploma-slide';
+        slide.innerHTML = `<img src="${diploma.src}" alt="${diploma.alt}" data-index="${index}">`;
+        sliderTrack.appendChild(slide);
+    });
+    
+    // Обновляем позицию слайдера
+    sliderTrack.style.transform = `translateX(-${currentSlideIndex * 100}%)`;
+    
+    // Обновляем счетчик
+    updateSliderCounter();
+    
+    // Показываем модальное окно
+    modal.style.display = 'block';
+    
+    // Блокируем прокрутку body
+    document.body.style.overflow = 'hidden';
+}
+
+// Закрытие модального окна
+function closeDiplomasModal() {
+    const modal = document.getElementById('diplomas-modal');
+    modal.style.display = 'none';
+    
+    // Восстанавливаем прокрутку body
+    document.body.style.overflow = 'auto';
+}
+
+// Смена слайда
+function changeSlide(direction) {
+    if (currentDiplomas.length === 0) return;
+    
+    currentSlideIndex += direction;
+    
+    // Зацикливание слайдов
+    if (currentSlideIndex < 0) {
+        currentSlideIndex = currentDiplomas.length - 1;
+    } else if (currentSlideIndex >= currentDiplomas.length) {
+        currentSlideIndex = 0;
+    }
+    
+    // Обновляем позицию слайдера
+    const sliderTrack = document.getElementById('slider-track');
+    sliderTrack.style.transform = `translateX(-${currentSlideIndex * 100}%)`;
+    
+    // Обновляем счетчик
+    updateSliderCounter();
+}
+
+// Обновление счетчика слайдов
+function updateSliderCounter() {
+    const currentSlideElement = document.getElementById('current-slide');
+    const totalSlidesElement = document.getElementById('total-slides');
+    
+    currentSlideElement.textContent = currentSlideIndex + 1;
+    totalSlidesElement.textContent = currentDiplomas.length;
+}
+
+// Закрытие модального окна при клике вне его
+window.onclick = function(event) {
+    const modal = document.getElementById('diplomas-modal');
+    if (event.target === modal) {
+        closeDiplomasModal();
+    }
+}
+
+// Закрытие модального окна по клавише Esc
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+        closeDiplomasModal();
+    }
+});
+
+// Плавная прокрутка к якорям
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
         e.preventDefault();
         
         const targetId = this.getAttribute('href');
         if (targetId === '#') return;
         
         const targetElement = document.querySelector(targetId);
-        
         if (targetElement) {
             const headerHeight = document.querySelector('header').offsetHeight;
-            const targetPosition = targetElement.offsetTop - headerHeight;
+            const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - headerHeight;
             
             window.scrollTo({
                 top: targetPosition,
                 behavior: 'smooth'
             });
-            
-            // Обновляем URL
-            history.pushState(null, null, targetId);
         }
     });
 });
 
-// Анимация появления элементов при скролле
-function animateOnScroll() {
-    const elements = document.querySelectorAll('.animate-on-scroll');
-    
-    elements.forEach(element => {
-        const elementTop = element.getBoundingClientRect().top;
-        const elementVisible = 150;
-        
-        if (elementTop < window.innerHeight - elementVisible) {
-            element.classList.add('visible');
-        }
-    });
-}
-
-// Интерактивные hover-эффекты
-function initHoverEffects() {
-    const cards = document.querySelectorAll('.direction-card, .specialist-card, .review-card, .pricing-item, .expert-card');
-    const buttons = document.querySelectorAll('.btn, .contact-link, .expert-link');
-    
-    cards.forEach(card => {
-        card.addEventListener('mouseenter', () => {
-            card.style.transform = 'translateY(-5px)';
-            card.style.boxShadow = '0 15px 35px rgba(44, 62, 80, 0.15)';
-        });
-        
-        card.addEventListener('mouseleave', () => {
-            card.style.transform = 'translateY(0)';
-            card.style.boxShadow = '';
-        });
-    });
-    
-    buttons.forEach(button => {
-        button.addEventListener('mouseenter', () => {
-            button.style.transform = 'translateY(-2px)';
-        });
-        
-        button.addEventListener('mouseleave', () => {
-            button.style.transform = 'translateY(0)';
-        });
-    });
-}
-
-// Анимация иконок при наведении
-function initIconAnimations() {
-    const icons = document.querySelectorAll('.card-icon, .contact-icon, .specialist-icon, .expert-icon');
-    
-    icons.forEach(icon => {
-        icon.addEventListener('mouseenter', () => {
-            icon.style.transform = 'scale(1.1)';
-        });
-        
-        icon.addEventListener('mouseleave', () => {
-            icon.style.transform = 'scale(1)';
-        });
-    });
-}
-
-// Плавное появление секций
-function animateSections() {
+// Подсветка активного пункта меню при прокрутке
+window.addEventListener('scroll', function() {
     const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('nav ul li a');
     
-    sections.forEach((section, index) => {
-        section.style.opacity = '0';
-        section.style.transform = 'translateY(30px)';
-        section.style.transition = `all 0.6s ease ${index * 0.2}s`;
-        
-        // Добавляем наблюдатель за видимостью
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, { threshold: 0.2 });
-        
-        observer.observe(section);
-    });
-}
-
-// Анимация хедера при скролле
-function initHeaderScroll() {
-    const header = document.querySelector('header');
-    let lastScroll = 0;
+    let currentSection = '';
     
-    window.addEventListener('scroll', () => {
-        const currentScroll = window.pageYOffset;
+    sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.clientHeight;
+        const headerHeight = document.querySelector('header').offsetHeight;
         
-        if (currentScroll > 100) {
-            header.style.background = 'rgba(255, 255, 255, 0.97)';
-            header.style.backdropFilter = 'blur(8px)';
-            header.style.boxShadow = '0 2px 20px rgba(44, 62, 80, 0.1)';
-        } else {
-            header.style.background = 'var(--white)';
-            header.style.backdropFilter = 'none';
-            header.style.boxShadow = 'none';
+        if (window.scrollY >= (sectionTop - headerHeight - 50)) {
+            currentSection = section.getAttribute('id');
         }
-        
-        lastScroll = currentScroll;
     });
-}
-
-// Параллакс эффект для героя
-function initHeroParallax() {
-    const background = document.querySelector('.hero-background-image');
     
-    if (background) {
-        window.addEventListener('scroll', () => {
-            const scrolled = window.pageYOffset;
-            const rate = scrolled * -0.5;
-            background.style.transform = `translateY(${rate}px) scale(1.05)`;
-        });
-    }
-}
-
-// Инициализация анимаций героя
-function initHeroAnimations() {
-    const heroText = document.querySelector('.hero-text');
-    const heroExperts = document.querySelector('.hero-experts');
-    
-    if (heroText) {
-        setTimeout(() => {
-            heroText.style.opacity = '1';
-            heroText.style.transform = 'translateY(0)';
-        }, 100);
-    }
-    
-    if (heroExperts) {
-        setTimeout(() => {
-            heroExperts.style.opacity = '1';
-            heroExperts.style.transform = 'translateY(0)';
-        }, 400);
-    }
-}
-
-// Анимация для карточек экспертов
-function initHeroExperts() {
-    const expertCards = document.querySelectorAll('.expert-card');
-    
-    expertCards.forEach((card, index) => {
-        card.style.opacity = '0';
-        card.style.transform = 'translateY(30px)';
-        card.style.transition = `all 0.6s ease ${index * 0.2}s`;
-        
-        setTimeout(() => {
-            card.style.opacity = '1';
-            card.style.transform = 'translateY(0)';
-        }, 800 + (index * 200));
-    });
-}
-
-// Анимация для кнопки с пульсацией
-function initPulseButton() {
-    const pulseButton = document.querySelector('.btn.pulse');
-    
-    if (pulseButton) {
-        setInterval(() => {
-            pulseButton.style.boxShadow = '0 0 0 0 rgba(255, 123, 0, 0.7)';
-            setTimeout(() => {
-                pulseButton.style.boxShadow = '0 0 0 10px rgba(255, 123, 0, 0)';
-            }, 500);
-        }, 2000);
-    }
-}
-
-// Предзагрузка фонового изображения
-function preloadHeroImage() {
-    const bgImage = new Image();
-    bgImage.src = 'images/experts-background.jpg';
-    bgImage.onload = function() {
-        const heroBg = document.querySelector('.hero-background-image');
-        if (heroBg) {
-            heroBg.style.opacity = '1';
-            heroBg.style.filter = 'brightness(0.7) contrast(1.1)';
+    navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${currentSection}`) {
+            link.classList.add('active');
         }
-    };
-    
-    bgImage.onerror = function() {
-        console.warn('Фоновое изображение не найдено, используется градиентный фон');
-        const hero = document.querySelector('.hero');
-        if (hero) {
-            hero.style.background = 'linear-gradient(135deg, var(--dark-gray), var(--primary-orange))';
-        }
-    };
-}
-
-// Проверка контрастности текста
-function checkTextContrast() {
-    const heroText = document.querySelector('.hero-text');
-    if (heroText) {
-        const textElements = heroText.querySelectorAll('h1, p');
-        textElements.forEach(el => {
-            el.style.textShadow = '2px 2px 4px rgba(0, 0, 0, 0.7)';
-        });
-    }
-}
-
-// Анимация плавающих элементов
-function animateFloatingElements() {
-    const elements = document.querySelectorAll('.floating-element');
-    
-    elements.forEach((element, index) => {
-        const delay = index * 0.5;
-        element.style.animationDelay = `${delay}s`;
-        element.style.opacity = '1';
     });
-}
+});
 
-// Инициализация всех функций
-function initAll() {
-    console.log('🚀 Бюро Виста - Инициализация сайта');
-    
-    // Добавляем классы для анимации
-    document.querySelectorAll('.direction-card, .specialist-card, .review-card, .pricing-item').forEach(el => {
-        el.classList.add('animate-on-scroll');
-    });
-    
-    // Инициализируем функции
-    animateOnScroll();
-    initHoverEffects();
-    initIconAnimations();
-    animateSections();
-    initHeaderScroll();
-    initHeroParallax();
-    initHeroAnimations();
-    initHeroExperts();
-    initPulseButton();
-    preloadHeroImage();
-    checkTextContrast();
-    animateFloatingElements();
-    
-    // Обновляем год в футере
-    const footerText = document.querySelector('footer p');
-    if (footerText) {
-        footerText.textContent = `© ${new Date().getFullYear()} Бюро "Виста". Все права защищены.`;
-    }
-}
-
-// Обработчики событий
-document.addEventListener('DOMContentLoaded', initAll);
-window.addEventListener('scroll', animateOnScroll);
-window.addEventListener('load', checkTextContrast);
-
-// Параллакс для фоновых элементов
-function updateParallax() {
-    const shapes = document.querySelectorAll('.shape');
-    const scrollY = window.scrollY;
-    
-    shapes.forEach((shape, index) => {
-        const speed = 0.1 + (index * 0.05);
-        const yPos = -(scrollY * speed);
-        shape.style.transform = `translateY(${yPos}px) rotate(${scrollY * 0.05}deg)`;
-    });
-}
-
-window.addEventListener('scroll', updateParallax);
-
-// Fallback для старых браузеров
-if (!('IntersectionObserver' in window)) {
-    console.warn('IntersectionObserver не поддерживается');
-    
-    // Простая анимация для старых браузеров
-    document.querySelectorAll('.animate-on-scroll').forEach(el => {
-        el.style.opacity = '1';
-        el.style.transform = 'translateY(0)';
-    });
-}
-
-// Помощь для пользователей с reduced-motion
-if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.querySelectorAll('*').forEach(el => {
-        el.style.animation = 'none !important';
-        el.style.transition = 'none !important';
-    });
-}
-
-// Глобальные функции для использования в консоли
-window.BuroVista = {
-    refreshAnimations: function() {
-        document.querySelectorAll('.animate-on-scroll').forEach(el => {
-            el.classList.remove('visible');
-        });
-        setTimeout(animateOnScroll, 100);
-    },
-    initHero: function() {
-        initHeroAnimations();
-        initHeroParallax();
-        initHeroExperts();
-    }
+// Анимация появления элементов при прокрутке
+const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
 };
 
-console.log('🌈 Бюро Виста - Скрипт загружен успешно!');
+const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+        }
+    });
+}, observerOptions);
+
+// Наблюдаем за элементами, которые должны появляться при прокрутке
+document.addEventListener('DOMContentLoaded', function() {
+    // Подгонка высоты карточек специалистов
+    adjustSpecialistCardsHeight();
+    
+    const animatedElements = document.querySelectorAll('.specialist-card, .direction-card, .pricing-category, .review-card, .contact-item');
+    
+    animatedElements.forEach(element => {
+        element.style.opacity = '0';
+        element.style.transform = 'translateY(30px)';
+        element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(element);
+    });
+    
+    // Анимация для главной секции
+    const heroText = document.querySelector('.hero-text');
+    const heroVisual = document.querySelector('.hero-visual');
+    
+    if (heroText && heroVisual) {
+        heroText.style.opacity = '0';
+        heroText.style.transform = 'translateX(-50px)';
+        heroVisual.style.opacity = '0';
+        heroVisual.style.transform = 'translateX(50px)';
+        
+        setTimeout(() => {
+            heroText.style.transition = 'all 0.8s ease';
+            heroText.style.opacity = '1';
+            heroText.style.transform = 'translateX(0)';
+            
+            heroVisual.style.transition = 'all 0.8s ease 0.3s';
+            heroVisual.style.opacity = '1';
+            heroVisual.style.transform = 'translateX(0)';
+        }, 300);
+    }
+});
+
+// Обработчик изменения размера окна
+window.addEventListener('resize', function() {
+    adjustSpecialistCardsHeight();
+});
+
+// Инициализация Lightbox для изображений (если нужно)
+if (typeof lightbox !== 'undefined') {
+    lightbox.option({
+        'resizeDuration': 200,
+        'wrapAround': true,
+        'imageFadeDuration': 300,
+        'positionFromTop': 100
+    });
+}
